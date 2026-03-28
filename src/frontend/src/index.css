@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    /* Medical blue primary: #1F5F8B */
+    --primary: 0.42 0.1 230;
+    --primary-foreground: 1 0 0;
+    /* Teal secondary: #3E6E86 */
+    --secondary: 0.5 0.07 220;
+    --secondary-foreground: 1 0 0;
+    /* Page background: #F3F5F7 */
+    --background: 0.97 0.005 240;
+    --foreground: 0.19 0.01 255;
+    /* White cards */
+    --card: 1 0 0;
+    --card-foreground: 0.19 0.01 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.19 0.01 255;
+    /* Emergency red: #C62828 */
+    --destructive: 0.42 0.2 22;
+    --destructive-foreground: 1 0 0;
+    /* Muted gray */
+    --muted: 0.93 0.005 240;
+    --muted-foreground: 0.47 0.02 240;
+    /* Accent / mint tint: #EDF7EF */
+    --accent: 0.96 0.03 145;
+    --accent-foreground: 0.19 0.01 255;
+    --border: 0.88 0.01 240;
+    --input: 0.88 0.01 240;
+    --ring: 0.42 0.1 230;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.42 0.1 230;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.42 0.1 230;
+    /* Custom tokens */
+    --hospital-blue: oklch(0.42 0.1 230);
+    --hospital-blue-dark: oklch(0.32 0.1 230);
+    --hospital-blue-light: oklch(0.55 0.1 230);
+    --hospital-teal: oklch(0.5 0.07 220);
+    --hospital-red: oklch(0.42 0.2 22);
+    --hospital-mint: oklch(0.96 0.03 145);
+    --hospital-bg: oklch(0.97 0.005 240);
+    --hospital-text-heading: oklch(0.19 0.01 255);
+    --hospital-text-body: oklch(0.47 0.02 240);
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .hospital-btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .hospital-btn-outline {
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-primary-foreground transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .section-heading {
+    @apply text-3xl font-bold text-center mb-2;
+    color: var(--hospital-text-heading);
+  }
+  .section-subheading {
+    @apply text-center mb-10 text-base;
+    color: var(--hospital-text-body);
+  }
+}
